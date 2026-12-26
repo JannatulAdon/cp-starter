@@ -1,0 +1,14 @@
+# Build & cache artifacts
+.stress/
+__pycache__/
+*.exe
+*.o
+*.out
+*.bin
+*.conflict*
+
+# Temporary test files
+input.txt
+output.txt
+error.txt
+failed_input.txt

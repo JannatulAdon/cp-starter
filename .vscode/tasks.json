@@ -1,0 +1,113 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "CP Submit Active File",
+            "type": "shell",
+            "command": "python3",
+            "args": [
+                "${workspaceFolder}/tools/submit/cp_submit.py",
+                "${file}"
+            ],
+            "windows": {
+                "command": "py",
+                "args": [
+                    "-3",
+                    "${workspaceFolder}/tools/submit/cp_submit.py",
+                    "${file}"
+                ]
+            },
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "CP Stress Hunt Active File (5s)",
+            "type": "shell",
+            "command": "python3",
+            "args": [
+                "${workspaceFolder}/tools/stress/stress.py",
+                "-s",
+                "${file}",
+                "-g",
+                "${workspaceFolder}/tools/stress/gen.cpp",
+                "--hunt",
+                "--sanitize",
+                "-d",
+                "5s"
+            ],
+            "windows": {
+                "command": "py",
+                "args": [
+                    "-3",
+                    "${workspaceFolder}/tools/stress/stress.py",
+                    "-s",
+                    "${file}",
+                    "-g",
+                    "${workspaceFolder}/tools/stress/gen.cpp",
+                    "--hunt",
+                    "-d",
+                    "5s",
+                    "-j",
+                    "auto"
+                ]
+            },
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "CP Tracker Dashboard",
+            "type": "shell",
+            "command": "python3",
+            "args": [
+                "${workspaceFolder}/tools/cp_tracker.py",
+                "status"
+            ],
+            "windows": {
+                "command": "py",
+                "args": [
+                    "-3",
+                    "${workspaceFolder}/tools/cp_tracker.py",
+                    "status"
+                ]
+            },
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "CP Archive Solved Files",
+            "type": "shell",
+            "command": "python3",
+            "args": [
+                "${workspaceFolder}/tools/cp_tracker.py",
+                "archive"
+            ],
+            "windows": {
+                "command": "py",
+                "args": [
+                    "-3",
+                    "${workspaceFolder}/tools/cp_tracker.py",
+                    "archive"
+                ]
+            },
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            }
+        }
+    ]
+}

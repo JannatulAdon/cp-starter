@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "CP Submit Bridge (CF, AtCoder, LightOJ, CSES, Toph, VJudge, DMOJ, SPOJ)",
+  "version": "7.4",
+  "description": "Silent background submissions, login auto-resume, auto-closing tabs, and live terminal verdict streaming.",
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://codeforces.com/contest/*/my*",
+        "https://codeforces.com/contest/*/submit*",
+        "https://codeforces.com/gym/*/my*",
+        "https://codeforces.com/gym/*/submit*",
+        "https://codeforces.com/problemset/my*",
+        "https://codeforces.com/problemset/status*",
+        "https://codeforces.com/contest/*/status*",
+        "https://codeforces.com/gym/*/status*",
+        "https://cses.fi/problemset/submit/*",
+        "https://cses.fi/problemset/result/*",
+        "https://toph.co/p/*",
+        "https://toph.co/s/*",
+        "https://vjudge.net/problem/*",
+        "https://vjudge.net/contest/*",
+        "https://vjudge.net/solution/*",
+        "https://lightoj.com/problem/*",
+        "https://lightoj.com/submission/*",
+        "https://atcoder.jp/contests/*/submit*",
+        "https://atcoder.jp/contests/*/submissions*",
+        "https://dmoj.ca/problem/*/submit*",
+        "https://dmoj.ca/submission/*",
+        "https://www.spoj.com/submit/*",
+        "https://www.spoj.com/status/*",
+        "https://spoj.com/submit/*",
+        "https://spoj.com/status/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ]
+}

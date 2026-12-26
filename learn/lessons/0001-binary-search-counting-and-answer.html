@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 0001: Counting Ranges with upper_bound</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<main>
+  <header class="doc-header">
+    <h1>Lesson 0001: Counting Valid Ranges with <code>upper_bound</code></h1>
+    <p class="subtitle">Moving from fixed map-offsets (<code>CF 1133C</code>) to large-coordinate range counting (<code>CF 251A</code>).</p>
+    <nav class="breadcrumbs no-print" aria-label="Related resources">
+      <a href="../reference/binary-search-patterns.html">Binary Search Cheat Sheet</a>
+      <a href="../reference/glossary.html">CP Glossary</a>
+    </nav>
+  </header>
+
+  <section>
+    <h2>Why Map Offsets Break</h2>
+    <p>In <code>CF 1133C</code> (<em>Balanced Team</em>), every skill stayed within <code>u .. u + 5</code>, so stepping through 5 consecutive keys worked. When the allowed span grows to <code>d &le; 10<sup>9</sup></code> (like <code>CF 251A</code>), stepping one integer at a time is impossible—and reading <code>mp[x]</code> on a <code>std::map</code> secretly inserts zeros and slows you down.</p>
+    <p>Instead, sort the positions and ask one simple question for each left endpoint <code>i</code>: <strong>how many elements sit in <code>[a[i], a[i] + d]</code>?</strong></p>
+  </section>
+
+  <section>
+    <h2>Concrete Trace (Small Example)</h2>
+    <p>Suppose sorted points are <code>a = [1, 3, 4, 7, 9]</code> and max distance is <code>d = 3</code>.</p>
+    <div class="trace-strip">
+      <div class="trace-cell highlight"><small>i = 0</small>1</div>
+      <div class="trace-cell highlight"><small>i = 1</small>3</div>
+      <div class="trace-cell highlight"><small>i = 2</small>4</div>
+      <div class="trace-cell"><small>i = 3</small>7</div>
+      <div class="trace-cell"><small>i = 4</small>9</div>
+    </div>
+    <ul>
+      <li>Fix left endpoint <code>i = 0</code> (<code>a[0] = 1</code>). The farthest allowed value is <code>1 + 3 = 4</code>.</li>
+      <li><code>upper_bound(a.begin() + i, a.end(), a[i] + d)</code> returns the first element <strong>strictly greater</strong> than <code>4</code>—that is index <code>r = 3</code> (value <code>7</code>).</li>
+      <li>Valid indices with <code>i</code> as the leftmost point are <code>0, 1, 2</code>. Total points in window: <code>r - i = 3</code>.</li>
+      <li>Other points to the right of <code>i</code> inside that window: <code>k = (r - i) - 1 = 2</code> (indices <code>1</code> and <code>2</code>).</li>
+    </ul>
+
+    <div class="callout ok">
+      <div class="callout-title">Avoiding Double Counting</div>
+      If you fix <code>i</code> as the <strong>leftmost</strong> point of a triple <code>(i, p, q)</code> with <code>i &lt; p &lt; q</code>, you only choose <code>2</code> partner points strictly to the right of <code>i</code> among those <code>k</code> valid points: <code>k &times; (k - 1) / 2</code>. Each triple has a unique smallest index <code>i</code>, so every triple is counted exactly once!
+    </div>
+  </section>
+
+  <section class="quiz-section">
+    <h2>Quick Retrieval Check (3 Questions)</h2>
+    <div class="quiz-toolbar">
+      <span id="quiz-score" aria-live="polite">Score: 0 / 3</span>
+      <button id="quiz-reset" class="btn-reset" type="button">Reset &amp; Retry</button>
+    </div>
+
+    <div class="quiz-card" data-answer="1">
+      <p class="quiz-q">1. On sorted <code>a</code>, which expression gives the first index strictly greater than <code>a[i] + d</code>?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" type="button" data-why="lower_bound stops at >= target, so it stops on elements equal to a[i] + d."><code>lower_bound(all(a), a[i] + d) - a.begin()</code></button>
+        <button class="quiz-opt" type="button" data-why="upper_bound stops at the first element strictly greater than a[i] + d."><code>upper_bound(all(a), a[i] + d) - a.begin()</code></button>
+        <button class="quiz-opt" type="button" data-why="upper_bound minus a[i] subtracts a value instead of an iterator, failing to compile."><code>upper_bound(all(a), a[i] + d) - a[i]</code></button>
+      </div>
+      <div class="quiz-feedback" aria-live="polite"></div>
+    </div>
+
+    <div class="quiz-card" data-answer="2">
+      <p class="quiz-q">2. With <code>n = 10<sup>5</sup></code> points all within distance <code>d</code>, what type must hold the total triple count?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" type="button" data-why="Unsigned 32-bit int overflows near 4.2e9, while C(1e5, 3) reaches 1.6e14."><code>unsigned int</code> (32-bit unsigned)</button>
+        <button class="quiz-opt" type="button" data-why="Signed 32-bit int overflows far below 1.6e14 when n = 10^5."><code>int</code> (32-bit signed integer)</button>
+        <button class="quiz-opt" type="button" data-why="C(10^5, 3) is ~1.67e14, so both the accumulator and k*(k-1)/2 must use 64-bit long long."><code>long long</code> (64-bit integer)</button>
+      </div>
+      <div class="quiz-feedback" aria-live="polite"></div>
+    </div>
+
+    <div class="quiz-card" data-answer="0">
+      <p class="quiz-q">3. Why does fixing the leftmost index <code>i</code> prevent counting any triple twice?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" type="button" data-why="Every sorted triple (i, p, q) has exactly one unique smallest index i.">Each triple has one unique leftmost index.</button>
+        <button class="quiz-opt" type="button" data-why="Sorting puts duplicates adjacent, not unique leftmost indices when distinct.">Sorting removes every duplicate pair inside.</button>
+        <button class="quiz-opt" type="button" data-why="Binary search finds endpoints faster, not uniqueness of triples.">Binary search checks every middle index.</button>
+      </div>
+      <div class="quiz-feedback" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Your Next Action</h2>
+    <p>Practice <a href="https://codeforces.com/problemset/problem/251/A" target="_blank" rel="noopener noreferrer">CodeForces 251A (Points on Line)</a> inside <code>solve/</code>. Keep the 10-minute Rule Zero active, and submit with <code>Ctrl+Alt+S</code> (your AC file auto-archives cleanly to <code>archive/2026/</code>).</p>
+  </section>
+
+  <footer class="doc-footer">
+    Sources: <a href="https://usaco.guide/silver/binary-search" target="_blank" rel="noopener noreferrer">USACO Guide — Binary Search</a> &bull; <a href="https://cp-algorithms.com/" target="_blank" rel="noopener noreferrer">CP-Algorithms</a>.<br>
+    Stuck or curious why something works? Ask your AI Mentor in chat anytime.
+  </footer>
+</main>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

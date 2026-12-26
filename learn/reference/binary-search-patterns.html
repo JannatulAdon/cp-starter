@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reference: Binary Search Patterns</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<main>
+  <header class="doc-header">
+    <h1>Binary Search Patterns</h1>
+    <p class="subtitle">Printable quick-reference for discrete Binary Search on Answer, STL bounds, and precision search.</p>
+    <nav class="breadcrumbs no-print" aria-label="Related resources">
+      <a href="../lessons/0001-binary-search-counting-and-answer.html">Lesson 0001</a>
+      <a href="./glossary.html">CP Glossary</a>
+    </nav>
+  </header>
+
+  <section>
+    <h2>1. The <code>ans</code> Pattern (No Sticky Loops)</h2>
+    <p>Always store the best valid <code>mid</code> in <code>ans</code> and shrink strictly past <code>mid</code>. Never use <code>lo = mid</code> or <code>hi = mid</code>.</p>
+
+    <h3>Minimize feasible value (<code>FFFFTTTT</code> → first <code>T</code>)</h3>
+    <pre><code>ll lo = min_possible, hi = max_possible, ans = hi;
+while (lo &lt;= hi) {
+    ll mid = lo + (hi - lo) / 2;
+    if (ok(mid)) {
+        ans = mid;
+        hi = mid - 1; // try smaller
+    } else {
+        lo = mid + 1;
+    }
+}</code></pre>
+
+    <h3>Maximize feasible value (<code>TTTTFFFF</code> → last <code>T</code>)</h3>
+    <pre><code>ll lo = min_possible, hi = max_possible, ans = lo;
+while (lo &lt;= hi) {
+    ll mid = lo + (hi - lo) / 2;
+    if (ok(mid)) {
+        ans = mid;
+        lo = mid + 1; // try larger
+    } else {
+        hi = mid - 1;
+    }
+}</code></pre>
+  </section>
+
+  <section>
+    <h2>2. Monotonic Predicate Sanity Check</h2>
+    <p>Binary search ONLY works if flipping from impossible to possible happens at most once. Test with inequality (<code>&lt;=</code> / <code>&gt;=</code>), never exact equality (<code>==</code>).</p>
+    <div class="callout warn">
+      <div class="callout-title">Classic Bug Caught in LightOJ 1076</div>
+      If capacity <code>mid</code> allows packing into <code>2</code> containers and you have <code>c = 3</code> containers, you can always split one container to use <code>3</code>. So check <code>cnt &lt;= c</code>, NOT <code>cnt == c</code>.
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Counting Elements on Sorted Arrays (STL)</h2>
+    <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Query on sorted <code>a</code></th>
+          <th>STL Expression</th>
+          <th>Plain Meaning</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>First index with <code>a[j] &gt;= x</code></td>
+          <td><code>lower_bound(all(a), x) - a.begin()</code></td>
+          <td>First element at least <code>x</code></td>
+        </tr>
+        <tr>
+          <td>First index with <code>a[j] &gt; x</code></td>
+          <td><code>upper_bound(all(a), x) - a.begin()</code></td>
+          <td>Count of elements <code>&lt;= x</code></td>
+        </tr>
+        <tr>
+          <td>Elements in <code>[a[i], a[i] + d]</code></td>
+          <td><code>upper_bound(a.begin() + i, a.end(), a[i] + d) - (a.begin() + i)</code></td>
+          <td>Count of elements from <code>i</code> within distance <code>d</code></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>4. Precision Binary Search (Doubles)</h2>
+    <p>Instead of <code>while (hi - lo &gt; 1e-9)</code> (which can loop forever from floating-point rounding), run a fixed iteration count:</p>
+    <pre><code>ld lo = 0, hi = max_val;
+for (int it = 0; it &lt; 100; ++it) {
+    ld mid = (lo + hi) / 2.0L;
+    if (ok(mid)) hi = mid; // minimize feasible value (swap lo/hi if maximizing)
+    else lo = mid;
+}</code></pre>
+    <p><code>100</code> iterations shrinks any interval by <code>2<sup>100</sup> &approx; 10<sup>30</sup></code> and always finishes in <code>O(100 &middot; check)</code>.</p>
+  </section>
+
+  <section>
+    <h2>5. Three Pre-Submit Checks</h2>
+    <ul>
+      <li><strong>Overflow in bounds/sums</strong>: Use <code>0LL</code> in <code>accumulate(all(a), 0LL)</code> and <code>ll</code> for <code>lo</code>, <code>hi</code>, <code>mid</code>, and combinatorics like <code>k * (k - 1) / 2</code>.</li>
+      <li><strong>Empty / edge case</strong>: Does <code>lo</code> cover <code>0</code> or <code>*max_element(all(a))</code> properly?</li>
+      <li><strong>No <code>std::map[x]</code> reads</strong>: Prefer sorted <code>vector</code> + <code>upper_bound</code> when coordinates can reach <code>10<sup>9</sup></code>.</li>
+    </ul>
+  </section>
+
+  <footer class="doc-footer">
+    Grounded in USACO Guide (Silver — Binary Search) &amp; CP-Algorithms • Ask the AI Mentor if any template step feels unclear.
+  </footer>
+</main>
+</body>
+</html>

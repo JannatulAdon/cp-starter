@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CP Living Glossary</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<main>
+  <header class="doc-header">
+    <h1>Competitive Programming Glossary</h1>
+    <p class="subtitle">Plain-English definitions and small concrete examples for concepts unlocked so far.</p>
+    <nav class="breadcrumbs no-print" aria-label="Related resources">
+      <a href="./binary-search-patterns.html">Binary Search Reference</a>
+      <a href="../lessons/0001-binary-search-counting-and-answer.html">Lesson 0001</a>
+    </nav>
+  </header>
+
+  <div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Term</th>
+        <th>Plain-English Meaning</th>
+        <th>Concrete Example</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Monotonic Predicate</strong></td>
+        <td>A true/false test over a range where once it turns true (or false), it never flips back.</td>
+        <td>Container capacity <code>cap</code>: if <code>cap = 6</code> fits in <code>&lt;= 3</code> boxes, every <code>cap &gt; 6</code> also fits.</td>
+      </tr>
+      <tr>
+        <td><strong>Binary Search on Answer</strong></td>
+        <td>Guessing the answer directly and writing a fast feasibility check <code>ok(mid)</code> instead of constructing the answer in one shot.</td>
+        <td>SPOJ <code>AGGRCOW</code>: guess minimum distance <code>d</code>, then greedily count how many cows fit.</td>
+      </tr>
+      <tr>
+        <td><strong>Invariant</strong></td>
+        <td>A quantity (sum, parity, order) that stays unchanged after every allowed move.</td>
+        <td>CF <code>2096D</code>: after transforming <code>(x, x+y)</code>, every move flips 2 points per row, keeping row parity unchanged.</td>
+      </tr>
+      <tr>
+        <td><strong>Coordinate Transform</strong></td>
+        <td>Rewriting <code>(x, y)</code> in a new axis system so messy diagonal/skewed moves become clean grid rows/columns.</td>
+        <td>Mapping <code>(x, y) &rarr; (x, x + y)</code> turns skewed 4-bulb toggles into a 2&times;2 rectangle.</td>
+      </tr>
+      <tr>
+        <td><strong>Associative Merge</strong></td>
+        <td>Combining left and right child summaries into a parent summary in a Segment Tree regardless of grouping.</td>
+        <td>Merging <code>{min, count}</code>: take the smaller min, or sum both counts when minimums tie.</td>
+      </tr>
+      <tr>
+        <td><strong>Bipartite 2-Coloring</strong></td>
+        <td>Assigning nodes two colors (0/1) with DFS/BFS so every edge connects opposite colors (no odd cycles).</td>
+        <td>CF <code>1949I</code>: coloring tangent circles reveals whether shrinking color 0 and growing color 1 strictly reduces total radii.</td>
+      </tr>
+      <tr>
+        <td><strong>Two Pointers / Sliding Window</strong></td>
+        <td>Moving left and right indices monotonically across a sorted array so each element enters and leaves the window at most once (<code>O(N)</code>).</td>
+        <td>CF <code>1133C</code> &amp; <code>251A</code>: advance right pointer while <code>a[r] - a[l] &lt;= d</code> instead of re-scanning from <code>l</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <footer class="doc-footer">
+    Updated as new patterns are mastered in <code>learn/learning-records/</code>.
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,48 @@
+{
+  "codeforces": {
+    ".cpp": "91",
+    ".c": "43",
+    ".py": "70",
+    ".java": "87"
+  },
+  "cses": {
+    ".cpp": "C++",
+    ".py": "Python3",
+    ".java": "Java"
+  },
+  "toph": {
+    ".cpp": "65e951edbf7f4496a585711b"
+  },
+  "vjudge": {
+    ".cpp": "auto"
+  },
+  "lightoj": {
+    ".cpp": "cpp20",
+    ".c": "c",
+    ".py": "python3",
+    ".java": "java",
+    ".rs": "rust"
+  },
+  "atcoder": {
+    ".cpp": "auto",
+    ".c": "auto",
+    ".py": "auto",
+    ".java": "auto",
+    ".rs": "auto"
+  },
+  "dmoj": {
+    ".cpp": "auto",
+    ".c": "auto",
+    ".py": "auto",
+    ".java": "auto",
+    ".rs": "auto"
+  },
+  "spoj": {
+    ".cpp": "auto",
+    ".c": "auto",
+    ".py": "auto",
+    ".java": "auto",
+    ".rs": "auto"
+  },
+  "auto_archive": true
+}

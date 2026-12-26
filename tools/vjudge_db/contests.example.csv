@@ -1,0 +1,4 @@
+contest_id_or_url,password,contest_type,date
+# Replace the placeholder rows below with your own VJudge contests:
+# https://vjudge.net/contest/123456,my_password,Team Forming,2026-01-15
+# 789012,,Practice,2026-02-01
